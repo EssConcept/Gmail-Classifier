@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Classifier",
+  "version": "1.2",
+  "description": "Adds coloured category badges to Gmail emails. Runs 100% locally — no data leaves your browser.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gmail Classifier",
+    "default_icon": {
+      "128": "icons/gmail-classifier-icon-128.png"
+    }
+  },
+  "icons": {
+    "128": "icons/gmail-classifier-icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
